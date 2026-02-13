@@ -10,6 +10,12 @@ const router = createRouter({
       meta: {
         title: 'CAD Workspace'
       }
+    },
+
+    // Catch-all route - redirect any unknown paths to workspace
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: '/'
     }
   ]
 })
@@ -20,4 +26,4 @@ router.beforeEach((to, from, next) => {
   next()
 })
 
-export default router 
+export default router

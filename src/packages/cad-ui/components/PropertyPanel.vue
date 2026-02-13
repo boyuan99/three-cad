@@ -9,7 +9,7 @@
     </div>
 
     <div v-else class="property-content">
-      <!-- 对象基本信息 -->
+      <!-- Object basic information -->
       <div class="property-section">
         <div class="section-header">
           <span class="section-title">Object Info</span>
@@ -17,8 +17,8 @@
         <div class="property-grid">
           <div class="property-row">
             <label class="property-label">Name:</label>
-            <input 
-              v-model="editableName" 
+            <input
+              v-model="editableName"
               class="property-input"
               @blur="updateNodeProperty('name', editableName)"
               @keyup.enter="updateNodeProperty('name', editableName)"
@@ -39,21 +39,21 @@
         </div>
       </div>
 
-      <!-- 变换属性 -->
+      <!-- Transform properties -->
       <div class="property-section">
         <div class="section-header">
           <span class="section-title">Transform</span>
           <button class="section-action" @click="resetTransform" title="Reset Transform">↺</button>
         </div>
         <div class="property-grid">
-          <!-- 位置 -->
+          <!-- Position -->
           <div class="property-group">
             <label class="group-label">Position</label>
             <div class="vector-input">
               <div class="vector-component">
                 <label>X:</label>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   :value="getTransformValue('position', 'x')"
                   @input="updateTransform('position', 'x', $event.target.value)"
                   step="0.1"
@@ -62,8 +62,8 @@
               </div>
               <div class="vector-component">
                 <label>Y:</label>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   :value="getTransformValue('position', 'y')"
                   @input="updateTransform('position', 'y', $event.target.value)"
                   step="0.1"
@@ -72,8 +72,8 @@
               </div>
               <div class="vector-component">
                 <label>Z:</label>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   :value="getTransformValue('position', 'z')"
                   @input="updateTransform('position', 'z', $event.target.value)"
                   step="0.1"
@@ -83,14 +83,14 @@
             </div>
           </div>
 
-          <!-- 旋转 -->
+          <!-- Rotation -->
           <div class="property-group">
             <label class="group-label">Rotation (degrees)</label>
             <div class="vector-input">
               <div class="vector-component">
                 <label>X:</label>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   :value="getRotationDegrees('x')"
                   @input="updateRotation('x', $event.target.value)"
                   step="1"
@@ -99,8 +99,8 @@
               </div>
               <div class="vector-component">
                 <label>Y:</label>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   :value="getRotationDegrees('y')"
                   @input="updateRotation('y', $event.target.value)"
                   step="1"
@@ -109,8 +109,8 @@
               </div>
               <div class="vector-component">
                 <label>Z:</label>
-                <input 
-                  type="number" 
+                <input
+                  type="number"
                   :value="getRotationDegrees('z')"
                   @input="updateRotation('z', $event.target.value)"
                   step="1"
@@ -120,14 +120,14 @@
             </div>
           </div>
 
-          <!-- 缩放 -->
+          <!-- Scale -->
           <div class="property-group">
             <label class="group-label">Scale</label>
             <div class="scale-input">
               <div class="uniform-scale">
-                <input 
-                  type="checkbox" 
-                  v-model="uniformScale" 
+                <input
+                  type="checkbox"
+                  v-model="uniformScale"
                   id="uniform-scale"
                   class="checkbox-input"
                 />
@@ -136,8 +136,8 @@
               <div class="vector-input">
                 <div class="vector-component">
                   <label>X:</label>
-                  <input 
-                    type="number" 
+                  <input
+                    type="number"
                     :value="getTransformValue('scale', 'x')"
                     @input="updateScale('x', $event.target.value)"
                     step="0.1"
@@ -147,8 +147,8 @@
                 </div>
                 <div class="vector-component">
                   <label>Y:</label>
-                  <input 
-                    type="number" 
+                  <input
+                    type="number"
                     :value="getTransformValue('scale', 'y')"
                     @input="updateScale('y', $event.target.value)"
                     step="0.1"
@@ -159,8 +159,8 @@
                 </div>
                 <div class="vector-component">
                   <label>Z:</label>
-                  <input 
-                    type="number" 
+                  <input
+                    type="number"
                     :value="getTransformValue('scale', 'z')"
                     @input="updateScale('z', $event.target.value)"
                     step="0.1"
@@ -175,37 +175,37 @@
         </div>
       </div>
 
-      <!-- 几何属性 -->
+      <!-- Geometry properties -->
       <div v-if="geometryProperties" class="property-section">
         <div class="section-header">
           <span class="section-title">Geometry</span>
         </div>
         <div class="property-grid">
-          <div 
-            v-for="(value, key) in geometryProperties" 
-            :key="key" 
+          <div
+            v-for="(value, key) in geometryProperties"
+            :key="key"
             class="property-row"
           >
             <label class="property-label">{{ formatPropertyName(key) }}:</label>
-            <input 
+            <input
               v-if="typeof value === 'number'"
-              type="number" 
+              type="number"
               :value="value"
               @input="updateGeometryProperty(key, $event.target.value)"
               step="0.1"
               min="0.001"
               class="number-input"
             />
-            <input 
+            <input
               v-else-if="typeof value === 'string'"
-              type="text" 
+              type="text"
               :value="value"
               @input="updateGeometryProperty(key, $event.target.value)"
               class="property-input"
             />
-            <input 
+            <input
               v-else-if="typeof value === 'boolean'"
-              type="checkbox" 
+              type="checkbox"
               :checked="value"
               @change="updateGeometryProperty(key, $event.target.checked)"
               class="checkbox-input"
@@ -215,35 +215,26 @@
         </div>
       </div>
 
-      <!-- 材质属性 -->
+      <!-- Material properties -->
       <div class="property-section">
         <div class="section-header">
           <span class="section-title">Material</span>
           <button class="section-action" @click="resetMaterial" title="Reset Material">↺</button>
         </div>
+
+        <!-- Material Selector -->
+        <MaterialSelector
+          :visual-object="selectedVisualObject"
+          @material-applied="onMaterialApplied"
+        />
+
+        <!-- Basic Material Properties -->
         <div class="property-grid">
-          <div class="property-row">
-            <label class="property-label">Color:</label>
-            <div class="color-input">
-              <input 
-                type="color" 
-                :value="materialColor"
-                @input="updateMaterialProperty('color', $event.target.value)"
-                class="color-picker"
-              />
-              <input 
-                type="text" 
-                :value="materialColor"
-                @input="updateMaterialProperty('color', $event.target.value)"
-                class="color-text"
-              />
-            </div>
-          </div>
           <div class="property-row">
             <label class="property-label">Opacity:</label>
             <div class="range-input">
-              <input 
-                type="range" 
+              <input
+                type="range"
                 :value="materialOpacity * 100"
                 @input="updateMaterialProperty('opacity', $event.target.value / 100)"
                 min="0"
@@ -255,8 +246,8 @@
           </div>
           <div class="property-row">
             <label class="property-label">Wireframe:</label>
-            <input 
-              type="checkbox" 
+            <input
+              type="checkbox"
               :checked="materialWireframe"
               @change="updateMaterialProperty('wireframe', $event.target.checked)"
               class="checkbox-input"
@@ -265,7 +256,7 @@
         </div>
       </div>
 
-      <!-- 可见性和锁定 -->
+      <!-- Visibility and lock -->
       <div class="property-section">
         <div class="section-header">
           <span class="section-title">Visibility & Lock</span>
@@ -273,8 +264,8 @@
         <div class="property-grid">
           <div class="property-row">
             <label class="property-label">Visible:</label>
-            <input 
-              type="checkbox" 
+            <input
+              type="checkbox"
               :checked="nodeVisible"
               @change="updateNodeProperty('visible', $event.target.checked)"
               class="checkbox-input"
@@ -282,8 +273,8 @@
           </div>
           <div class="property-row">
             <label class="property-label">Locked:</label>
-            <input 
-              type="checkbox" 
+            <input
+              type="checkbox"
               :checked="nodeLocked"
               @change="updateNodeProperty('locked', $event.target.checked)"
               class="checkbox-input"
@@ -292,31 +283,31 @@
         </div>
       </div>
 
-      <!-- 自定义属性 -->
+      <!-- Custom properties -->
       <div v-if="customProperties.length > 0" class="property-section">
         <div class="section-header">
           <span class="section-title">Custom Properties</span>
           <button class="section-action" @click="addCustomProperty" title="Add Property">+</button>
         </div>
         <div class="property-grid">
-          <div 
-            v-for="(prop, index) in customProperties" 
+          <div
+            v-for="(prop, index) in customProperties"
             :key="index"
             class="property-row custom-property"
           >
-            <input 
+            <input
               v-model="prop.name"
               @blur="updateCustomProperty(index)"
               placeholder="Property name"
               class="property-input small"
             />
-            <input 
+            <input
               v-model="prop.value"
               @blur="updateCustomProperty(index)"
               placeholder="Value"
               class="property-input small"
             />
-            <button 
+            <button
               @click="removeCustomProperty(index)"
               class="remove-button"
               title="Remove Property"
@@ -332,71 +323,158 @@
 
 <script>
 import { ref, computed, watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import MaterialSelector from './MaterialSelector.vue'
 import { useApplicationStore } from '@/stores/application'
 
 export default {
   name: 'PropertyPanel',
+  components: {
+    MaterialSelector
+  },
   setup() {
     const appStore = useApplicationStore()
-    
-    // 状态
+    const { activeDocument } = storeToRefs(appStore)
+
+    // State
     const editableName = ref('')
     const uniformScale = ref(true)
     const customProperties = ref([])
 
-    // 计算属性
+    // Computed properties
     const selectedNode = computed(() => {
-      return appStore.activeDocument?.selectedNodes?.[0] || null
+      console.log('PropertyPanel - Computing selectedNode...')
+      console.log('PropertyPanel - activeDocument.value:', activeDocument.value)
+
+      const doc = activeDocument.value
+      if (!doc) {
+        console.log('PropertyPanel - No active document')
+        return null
+      }
+
+      const selectedNodes = doc.selectedNodes
+      console.log('PropertyPanel - selectedNodes:', selectedNodes)
+      console.log('PropertyPanel - selectedNodes type:', typeof selectedNodes)
+      console.log('PropertyPanel - selectedNodes length:', selectedNodes?.length)
+      console.log('PropertyPanel - selectedNodes items:', selectedNodes?.items)
+
+      if (!selectedNodes || selectedNodes.length === 0) {
+        console.log('PropertyPanel - No selected nodes (length is 0 or null)')
+        return null
+      }
+
+      // Get the first selected node
+      const node = selectedNodes.items?.[0] || null
+      console.log('PropertyPanel - First selected node:', node)
+      if (node) {
+        console.log('PropertyPanel - Node id:', node.id)
+        console.log('PropertyPanel - Node name:', node.name)
+        console.log('PropertyPanel - Node type:', node.type)
+        console.log('PropertyPanel - Node keys:', Object.keys(node))
+      }
+
+      return node
+    })
+
+    const selectedVisualObject = computed(() => {
+      if (!selectedNode.value) {
+        console.log('PropertyPanel - No selected node')
+        return null
+      }
+
+      console.log('PropertyPanel - selectedNode.value:', selectedNode.value)
+      console.log('PropertyPanel - selectedNode.value.visualObject:', selectedNode.value.visualObject)
+
+      // Try to get visual object from node
+      const visualObject = selectedNode.value.visualObject
+      console.log('PropertyPanel - visualObject from node:', visualObject)
+      if (visualObject) {
+        console.log('PropertyPanel - Found visual object:', visualObject)
+        console.log('PropertyPanel - visualObject properties:', Object.keys(visualObject))
+        console.log('PropertyPanel - visualObject width:', visualObject.width)
+        console.log('PropertyPanel - visualObject height:', visualObject.height)
+        console.log('PropertyPanel - visualObject _position:', visualObject._position)
+        return visualObject
+      }
+
+      // If no direct visual object, try to get from ThreeView
+      const threeView = window.__THREESCENE_INSTANCE__
+      if (threeView && selectedNode.value.id) {
+        const vo = threeView.getVisualObjectInstance(selectedNode.value.id)
+        console.log('PropertyPanel - Found visual object from ThreeView:', vo)
+        return vo
+      }
+
+      console.log('PropertyPanel - No visual object found')
+      return null
     })
 
     const geometryProperties = computed(() => {
-      if (!selectedNode.value) return null
-      
-      // 从节点获取几何属性
-      const props = selectedNode.value.getProperty('geometry') || {}
+      if (!selectedVisualObject.value) return null
+
+      // Get geometry properties from VisualObject
+      const props = {}
+
+      // Get basic geometry properties
+      if (selectedVisualObject.value.width !== undefined) props.width = selectedVisualObject.value.width
+      if (selectedVisualObject.value.height !== undefined) props.height = selectedVisualObject.value.height
+      if (selectedVisualObject.value.depth !== undefined) props.depth = selectedVisualObject.value.depth
+      if (selectedVisualObject.value.radius !== undefined) props.radius = selectedVisualObject.value.radius
+      if (selectedVisualObject.value.radiusTop !== undefined) props.radiusTop = selectedVisualObject.value.radiusTop
+      if (selectedVisualObject.value.radiusBottom !== undefined) props.radiusBottom = selectedVisualObject.value.radiusBottom
+
+      // Get calculated properties
+      if (selectedVisualObject.value.volume !== undefined) props.volume = selectedVisualObject.value.volume
+      if (selectedVisualObject.value.area !== undefined) props.area = selectedVisualObject.value.area
+      if (selectedVisualObject.value.surfaceArea !== undefined) props.surfaceArea = selectedVisualObject.value.surfaceArea
+      if (selectedVisualObject.value.circumference !== undefined) props.circumference = selectedVisualObject.value.circumference
+
       return Object.keys(props).length > 0 ? props : null
     })
 
     const materialColor = computed(() => {
-      const material = selectedNode.value?.getProperty('material') || {}
-      return material.color || '#ffffff'
+      if (!selectedVisualObject.value) return '#ffffff'
+
+      // Get color from VisualObject material config
+      const materialConfig = selectedVisualObject.value._materialConfig?.default
+      if (materialConfig && materialConfig.color !== undefined) {
+        // Convert hex to CSS color
+        return `#${materialConfig.color.toString(16).padStart(6, '0')}`
+      }
+
+      return '#ffffff'
     })
 
     const materialOpacity = computed(() => {
-      const material = selectedNode.value?.getProperty('material') || {}
-      return material.opacity ?? 1.0
+      if (!selectedVisualObject.value) return 1.0
+      return selectedVisualObject.value._opacity ?? 1.0
     })
 
     const materialWireframe = computed(() => {
-      const material = selectedNode.value?.getProperty('material') || {}
-      return material.wireframe || false
+      if (!selectedVisualObject.value) return false
+
+      // Get wireframe from VisualObject material config
+      const materialConfig = selectedVisualObject.value._materialConfig?.default
+      return materialConfig?.wireframe || false
     })
 
     const nodeVisible = computed(() => {
-      return selectedNode.value?.getProperty('visible') ?? true
+      // Node is a plain object, access properties directly
+      return selectedNode.value?.visible ?? true
     })
 
     const nodeLocked = computed(() => {
-      return selectedNode.value?.getProperty('locked') ?? false
+      // Node is a plain object, access properties directly
+      return selectedNode.value?.locked ?? false
     })
 
-    // 监听选中节点变化
-    watch(selectedNode, (newNode) => {
-      if (newNode) {
-        editableName.value = newNode.name || ''
-        loadCustomProperties()
-      } else {
-        editableName.value = ''
-        customProperties.value = []
-      }
-    }, { immediate: true })
-
-    // 方法
+    // Methods
     const updateNodeProperty = (property, value) => {
       if (!selectedNode.value) return
-      
+
       try {
-        selectedNode.value.setProperty(property, value)
+        // Node is a plain object, so update properties directly
+        selectedNode.value[property] = value
         console.log(`Updated ${property} to:`, value)
       } catch (error) {
         console.error(`Failed to update property ${property}:`, error)
@@ -404,25 +482,65 @@ export default {
     }
 
     const getTransformValue = (type, axis) => {
-      if (!selectedNode.value) return 0
-      
-      const transform = selectedNode.value.getProperty('transform') || {}
-      const values = transform[type] || { x: type === 'scale' ? 1 : 0, y: type === 'scale' ? 1 : 0, z: type === 'scale' ? 1 : 0 }
-      return values[axis] || (type === 'scale' ? 1 : 0)
+      if (!selectedVisualObject.value) return 0
+
+      switch (type) {
+        case 'position':
+          return selectedVisualObject.value._position[axis] || 0
+        case 'rotation':
+          return selectedVisualObject.value._rotation[axis] || 0
+        case 'scale':
+          return selectedVisualObject.value._scale[axis] || (axis === 'x' || axis === 'y' || axis === 'z' ? 1 : 0)
+        default:
+          return 0
+      }
     }
 
     const updateTransform = (type, axis, value) => {
-      if (!selectedNode.value) return
-      
+      if (!selectedVisualObject.value) return
+
       const numValue = parseFloat(value) || (type === 'scale' ? 1 : 0)
-      const transform = selectedNode.value.getProperty('transform') || {}
-      
-      if (!transform[type]) {
-        transform[type] = { x: type === 'scale' ? 1 : 0, y: type === 'scale' ? 1 : 0, z: type === 'scale' ? 1 : 0 }
+
+      console.log(`🔧 Updating ${type}.${axis} to ${numValue}`)
+
+      switch (type) {
+        case 'position': {
+          // Update the position directly on the Three.js object
+          if (selectedVisualObject.value._object3D) {
+            selectedVisualObject.value._object3D.position[axis] = numValue
+            // Also update the internal position
+            selectedVisualObject.value._position[axis] = numValue
+            // Trigger property change
+            selectedVisualObject.value.setProperty('position', selectedVisualObject.value._position.clone())
+            console.log(`✅ Position updated:`, selectedVisualObject.value._object3D.position)
+          }
+          break
+        }
+        case 'rotation': {
+          // Update the rotation directly on the Three.js object
+          if (selectedVisualObject.value._object3D) {
+            selectedVisualObject.value._object3D.rotation[axis] = numValue
+            // Also update the internal rotation
+            selectedVisualObject.value._rotation[axis] = numValue
+            // Trigger property change
+            selectedVisualObject.value.setProperty('rotation', selectedVisualObject.value._rotation.clone())
+            console.log(`✅ Rotation updated:`, selectedVisualObject.value._object3D.rotation)
+          }
+          break
+        }
+        case 'scale': {
+          // Update the scale directly on the Three.js object
+          if (selectedVisualObject.value._object3D) {
+            selectedVisualObject.value._object3D.scale[axis] = numValue
+            // Also update the internal scale
+            selectedVisualObject.value._scale[axis] = numValue
+            // Trigger property change
+            selectedVisualObject.value.setProperty('scale', selectedVisualObject.value._scale.clone())
+            console.log(`✅ Scale updated:`, selectedVisualObject.value._object3D.scale)
+          }
+          break
+        }
       }
-      
-      transform[type][axis] = numValue
-      updateNodeProperty('transform', transform)
     }
 
     const getRotationDegrees = (axis) => {
@@ -437,7 +555,7 @@ export default {
 
     const updateScale = (axis, value) => {
       const numValue = Math.max(0.001, parseFloat(value) || 1)
-      
+
       if (uniformScale.value) {
         updateTransform('scale', 'x', numValue)
         updateTransform('scale', 'y', numValue)
@@ -448,51 +566,110 @@ export default {
     }
 
     const resetTransform = () => {
-      const defaultTransform = {
-        position: { x: 0, y: 0, z: 0 },
-        rotation: { x: 0, y: 0, z: 0 },
-        scale: { x: 1, y: 1, z: 1 }
+      if (!selectedVisualObject.value) return
+
+      try {
+        // Reset position using setter
+        selectedVisualObject.value.position = { x: 0, y: 0, z: 0 }
+
+        // Reset rotation using setter
+        selectedVisualObject.value.rotation = { x: 0, y: 0, z: 0 }
+
+        // Reset scale using setter
+        selectedVisualObject.value.scale = { x: 1, y: 1, z: 1 }
+
+        console.log('Transform reset to defaults')
+      } catch (error) {
+        console.error('Failed to reset transform:', error)
       }
-      updateNodeProperty('transform', defaultTransform)
     }
 
     const updateGeometryProperty = (property, value) => {
-      if (!selectedNode.value) return
-      
-      const geometry = selectedNode.value.getProperty('geometry') || {}
-      
-      // 转换值类型
-      if (typeof geometry[property] === 'number') {
-        value = parseFloat(value) || 0
-      } else if (typeof geometry[property] === 'boolean') {
-        value = Boolean(value)
+      if (!selectedVisualObject.value) return
+
+      try {
+        // Convert value type
+        const currentValue = selectedVisualObject.value[property]
+        if (typeof currentValue === 'number') {
+          value = parseFloat(value) || 0
+        } else if (typeof currentValue === 'boolean') {
+          value = Boolean(value)
+        }
+
+        // Update the property on the VisualObject
+        selectedVisualObject.value[property] = value
+
+        // Recreate the geometry if it's a geometry property
+        if (selectedVisualObject.value.recreateGeometry) {
+          selectedVisualObject.value.recreateGeometry()
+        }
+
+        console.log(`Updated geometry property ${property} to:`, value)
+      } catch (error) {
+        console.error(`Failed to update geometry property ${property}:`, error)
       }
-      
-      geometry[property] = value
-      updateNodeProperty('geometry', geometry)
     }
 
     const updateMaterialProperty = (property, value) => {
-      if (!selectedNode.value) return
-      
-      const material = selectedNode.value.getProperty('material') || {}
-      material[property] = value
-      updateNodeProperty('material', material)
+      if (!selectedVisualObject.value) return
+
+      try {
+        // Update the material config in VisualObject
+        if (!selectedVisualObject.value._materialConfig.default) {
+          selectedVisualObject.value._materialConfig.default = {}
+        }
+
+        selectedVisualObject.value._materialConfig.default[property] = value
+
+        // Update opacity separately as it's stored in _opacity
+        if (property === 'opacity') {
+          selectedVisualObject.value._opacity = value
+        }
+
+        // Apply the material changes
+        selectedVisualObject.value.updateMaterial()
+
+        console.log(`Updated material ${property} to:`, value)
+      } catch (error) {
+        console.error(`Failed to update material property ${property}:`, error)
+      }
     }
 
     const resetMaterial = () => {
-      const defaultMaterial = {
-        color: '#ffffff',
-        opacity: 1.0,
-        wireframe: false
+      if (!selectedVisualObject.value) return
+
+      try {
+        // Reset to default material config
+        selectedVisualObject.value._materialConfig.default = {
+          color: 0xffffff,
+          opacity: 1.0,
+          wireframe: false,
+          metalness: 0.1,
+          roughness: 0.3
+        }
+
+        selectedVisualObject.value._opacity = 1.0
+
+        // Apply the material changes
+        selectedVisualObject.value.updateMaterial()
+
+        console.log('Material reset to defaults')
+      } catch (error) {
+        console.error('Failed to reset material:', error)
       }
-      updateNodeProperty('material', defaultMaterial)
+    }
+
+    const onMaterialApplied = (materialInfo) => {
+      console.log('Material applied:', materialInfo)
+      // Additional processing logic can be added here
+      // Such as updating UI state, recording history, etc.
     }
 
     const loadCustomProperties = () => {
       if (!selectedNode.value) return
-      
-      const custom = selectedNode.value.getProperty('custom') || {}
+
+      // Node is a plain object, not an Observable, so access properties directly
+      const custom = selectedNode.value.properties?.custom || selectedNode.value.custom || {}
       customProperties.value = Object.entries(custom).map(([name, value]) => ({
         name,
         value: String(value)
@@ -503,25 +680,39 @@ export default {
       customProperties.value.push({ name: '', value: '' })
     }
 
+    // Watch selected node changes (must be after loadCustomProperties is defined)
+    watch(selectedNode, (newNode) => {
+      console.log('PropertyPanel - selectedNode changed:', newNode)
+      if (newNode) {
+        editableName.value = newNode.name || ''
+        loadCustomProperties()
+        console.log('PropertyPanel - Set editable name to:', editableName.value)
+      } else {
+        editableName.value = ''
+        customProperties.value = []
+        console.log('PropertyPanel - Cleared editable name')
+      }
+    }, { immediate: true })
+
     const removeCustomProperty = (index) => {
       customProperties.value.splice(index, 1)
       updateCustomProperties()
     }
 
-    const updateCustomProperty = (index) => {
+    const updateCustomProperty = () => {
       updateCustomProperties()
     }
 
     const updateCustomProperties = () => {
       if (!selectedNode.value) return
-      
+
       const custom = {}
       customProperties.value.forEach(prop => {
         if (prop.name.trim()) {
           custom[prop.name.trim()] = prop.value
         }
       })
-      
+
       updateNodeProperty('custom', custom)
     }
 
@@ -535,21 +726,22 @@ export default {
     }
 
     return {
-      // 状态
+      // State
       editableName,
       uniformScale,
       customProperties,
-      
-      // 计算属性
+
+      // Computed properties
       selectedNode,
+      selectedVisualObject,
       geometryProperties,
       materialColor,
       materialOpacity,
       materialWireframe,
       nodeVisible,
       nodeLocked,
-      
-      // 方法
+
+      // Methods
       updateNodeProperty,
       getTransformValue,
       updateTransform,
@@ -560,6 +752,7 @@ export default {
       updateGeometryProperty,
       updateMaterialProperty,
       resetMaterial,
+      onMaterialApplied,
       addCustomProperty,
       removeCustomProperty,
       updateCustomProperty,
@@ -575,6 +768,9 @@ export default {
   height: 100%;
   overflow-y: auto;
   font-size: 12px;
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
 }
 
 .no-selection {
@@ -842,7 +1038,7 @@ export default {
   background-color: #c82333;
 }
 
-/* 滚动条样式 */
+/* Scrollbar styles */
 .property-panel::-webkit-scrollbar {
   width: 6px;
 }

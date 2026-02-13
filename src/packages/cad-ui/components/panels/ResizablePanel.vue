@@ -1,29 +1,29 @@
 <template>
-  <div 
-    class="resizable-panel" 
-    :class="{ 
+  <div
+    class="resizable-panel"
+    :class="{
       collapsed: isCollapsed,
       floating: isFloating,
-      [`side-${side}`]: true 
+      [`side-${side}`]: true
     }"
     :style="panelStyle"
   >
-    <!-- 拖拽调整手柄 -->
-    <div 
+    <!-- Drag resize handle -->
+    <div
       v-if="resizable && !isCollapsed"
       class="resize-handle"
       :class="`resize-${side}`"
       @mousedown="startResize"
     ></div>
 
-    <!-- 面板头部 -->
+    <!-- Panel header -->
     <div class="panel-header" @dblclick="toggleCollapse">
       <div class="panel-title">
         <span v-if="icon" class="panel-icon">{{ icon }}</span>
         <span class="title-text">{{ title }}</span>
         <span v-if="badge" class="panel-badge">{{ badge }}</span>
       </div>
-      
+
       <div class="panel-actions">
         <button
           v-if="collapsible"
@@ -33,7 +33,7 @@
         >
           {{ isCollapsed ? '▶' : '▼' }}
         </button>
-        
+
         <button
           v-if="floatable"
           class="action-button"
@@ -42,7 +42,7 @@
         >
           {{ isFloating ? '📌' : '🪟' }}
         </button>
-        
+
         <button
           v-if="closable"
           class="action-button close-button"
@@ -54,12 +54,12 @@
       </div>
     </div>
 
-    <!-- 面板内容 -->
+    <!-- Panel content -->
     <div v-if="!isCollapsed" class="panel-content" :class="{ scrollable }">
       <slot></slot>
     </div>
 
-    <!-- 面板底部（可选） -->
+    <!-- Panel footer (optional) -->
     <div v-if="!isCollapsed && $slots.footer" class="panel-footer">
       <slot name="footer"></slot>
     </div>
@@ -150,10 +150,10 @@ export default {
     const isFloating = ref(props.floating)
     const isResizing = ref(false)
 
-    // 面板样式计算
+    // Panel style calculation
     const panelStyle = computed(() => {
       const style = {}
-      
+
       if (props.side === 'left' || props.side === 'right') {
         style.width = isCollapsed.value ? '32px' : `${currentWidth.value}px`
         if (isFloating.value) {
@@ -165,28 +165,28 @@ export default {
           style.width = `${currentWidth.value}px`
         }
       }
-      
+
       return style
     })
 
-    // 开始调整大小
+    // Start resizing
     const startResize = (event) => {
       if (!props.resizable || isCollapsed.value) return
-      
+
       event.preventDefault()
       isResizing.value = true
-      
+
       const startX = event.clientX
       const startY = event.clientY
       const startWidth = currentWidth.value
       const startHeight = currentHeight.value
-      
+
       const handleMouseMove = (e) => {
         if (!isResizing.value) return
-        
+
         const deltaX = e.clientX - startX
         const deltaY = e.clientY - startY
-        
+
         if (props.side === 'left' || props.side === 'right') {
           const multiplier = props.side === 'left' ? 1 : -1
           let newWidth = startWidth + (deltaX * multiplier)
@@ -201,7 +201,7 @@ export default {
           emit('resize', { width: currentWidth.value, height: newHeight })
         }
       }
-      
+
       const handleMouseUp = () => {
         isResizing.value = false
         document.removeEventListener('mousemove', handleMouseMove)
@@ -209,7 +209,7 @@ export default {
         document.body.style.cursor = ''
         document.body.style.userSelect = ''
       }
-      
+
       document.addEventListener('mousemove', handleMouseMove)
       document.addEventListener('mouseup', handleMouseUp)
       document.body.style.cursor = getResizeCursor()
@@ -229,7 +229,7 @@ export default {
       }
     }
 
-    // 切换折叠状态
+    // Toggle collapse state
     const toggleCollapse = () => {
       isCollapsed.value = !isCollapsed.value
       if (isCollapsed.value) {
@@ -239,7 +239,7 @@ export default {
       }
     }
 
-    // 切换浮动状态
+    // Toggle floating state
     const toggleFloat = () => {
       isFloating.value = !isFloating.value
       if (isFloating.value) {
@@ -249,12 +249,12 @@ export default {
       }
     }
 
-    // 关闭面板
+    // Close panel
     const handleClose = () => {
       emit('close')
     }
 
-    // 监听属性变化
+    // Watch property changes
     watch(() => props.collapsed, (newVal) => {
       isCollapsed.value = newVal
     })
@@ -466,7 +466,7 @@ export default {
   font-size: 12px;
 }
 
-/* 滚动条样式 */
+/* Scrollbar styles */
 .panel-content::-webkit-scrollbar {
   width: 8px;
 }
@@ -484,7 +484,7 @@ export default {
   background: #007acc;
 }
 
-/* 动画效果 */
+/* Animation effects */
 .resizable-panel {
   transition: width 0.2s ease, height 0.2s ease;
 }
@@ -504,16 +504,16 @@ export default {
   }
 }
 
-/* 响应式设计 */
+/* Responsive design */
 @media (max-width: 768px) {
   .resizable-panel {
     min-width: 200px;
   }
-  
+
   .panel-header {
     padding: 0 8px;
   }
-  
+
   .title-text {
     font-size: 11px;
   }

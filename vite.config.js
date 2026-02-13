@@ -15,4 +15,10 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  server: {
+    host: '0.0.0.0', // Listen on all network interfaces
+    port: 5173,      // Specify port
+    strictPort: false, // If port is occupied, automatically try next port
+    open: true       // Automatically open browser
+  }
 })
